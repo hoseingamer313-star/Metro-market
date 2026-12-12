@@ -29,13 +29,27 @@ section{padding:25px 0 34px;scroll-margin-top:85px}.sectionHead{display:flex;jus
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.step{padding:15px;background:#0e2033;border:1px solid var(--line);border-radius:13px}.step strong{color:var(--cyan);display:block;margin-bottom:5px}
 footer{border-top:1px solid var(--line);margin-top:30px;padding:25px 0;color:#91aabd;font-size:12px;text-align:center}
 .small{font-size:12px;color:var(--muted)}
+
+.wheelArea{display:grid;grid-template-columns:minmax(230px,330px) 1fr;gap:22px;align-items:center}
+.wheel{width:min(78vw,300px);aspect-ratio:1;border-radius:50%;border:8px solid #244761;background:conic-gradient(#1b7895 0 60deg,#12324b 60deg 120deg,#1b7895 120deg 180deg,#12324b 180deg 240deg,#1b7895 240deg 300deg,#12324b 300deg 360deg);position:relative;display:grid;place-items:center;margin:auto;transition:transform 5s cubic-bezier(.12,.75,.12,1);box-shadow:0 0 30px #0006}
+.wheel:before{content:"";position:absolute;inset:40%;border-radius:50%;background:#081321;border:3px solid var(--cyan);z-index:1}
+.wheelLabels{position:absolute;inset:0}.wheelLabels span{position:absolute;left:50%;top:50%;font-size:12px;font-weight:bold;color:white;width:70px;text-align:center;transform-origin:center}
+.wheelLabels span:nth-child(1){transform:translate(-50%,-50%) rotate(0deg) translateY(-105px) rotate(0deg)}
+.wheelLabels span:nth-child(2){transform:translate(-50%,-50%) rotate(60deg) translateY(-105px) rotate(-60deg)}
+.wheelLabels span:nth-child(3){transform:translate(-50%,-50%) rotate(120deg) translateY(-105px) rotate(-120deg)}
+.wheelLabels span:nth-child(4){transform:translate(-50%,-50%) rotate(180deg) translateY(-105px) rotate(-180deg)}
+.wheelLabels span:nth-child(5){transform:translate(-50%,-50%) rotate(240deg) translateY(-105px) rotate(-240deg)}
+.wheelLabels span:nth-child(6){transform:translate(-50%,-50%) rotate(300deg) translateY(-105px) rotate(-300deg)}
+.wheelPointer{position:absolute;top:-15px;left:calc(50% - 13px);width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-top:27px solid #ffd166;z-index:2;filter:drop-shadow(0 2px 3px #000)}
+.wheelInfo{min-width:0}.wheelInfo h3{margin-top:0}.wheelResult{min-height:54px;margin:14px 0;padding:12px;background:#0a1a2a;border:1px solid var(--line);border-radius:12px;color:var(--cyan);font-weight:bold}
+@media(max-width:650px){.wheelArea{grid-template-columns:1fr}.wheel{width:min(78vw,280px)}.wheelLabels span:nth-child(n){font-size:11px}}
 @media(max-width:600px){.hero{padding-top:28px}.heroBox{padding:23px 18px}.top{padding:10px 0}nav{width:100%;overflow:auto;flex-wrap:nowrap}nav a{white-space:nowrap}.logo{font-size:18px}}
 </style>
 </head>
 <body>
 <header><div class="wrap top">
 <a class="logo" href="#home">METRO <b>MARKET</b></a>
-<nav aria-label="منوی سایت"><a href="#home">خانه</a><a href="#coins">سکه‌ها</a><a href="#cars">خودروها</a><a href="#custom">شخصی‌سازی</a><a href="#account">حساب بازیکن</a><a href="#support">پشتیبانی</a></nav>
+<nav aria-label="منوی سایت"><a href="#home">خانه</a><a href="#coins">سکه‌ها</a><a href="#cars">خودروها</a><a href="#custom">شخصی‌سازی</a><a href="#daily-wheel">گردونه روزانه</a><a href="#account">حساب بازیکن</a><a href="#support">پشتیبانی</a></nav>
 </div></header>
 <main class="wrap">
 <section class="hero" id="home"><div class="heroBox">
@@ -63,6 +77,13 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:25px 0;color:#91
 <article class="card"><div class="icon">🛋️</div><h3>دکور خانه</h3><p>وسایل تزئینی برای خانه داخل شهر.</p><div class="price">قیمت: به‌زودی</div></article>
 </div></section>
 
+
+<section id="daily-wheel"><div class="sectionHead"><h2>🎡 گردونه شانس روزانه</h2><p>هر روز یک بار، کاملاً رایگان</p></div>
+<div class="card wheelArea">
+<div style="position:relative;width:100%;max-width:330px;margin:auto"><div class="wheelPointer"></div><div class="wheel" id="dailyWheel"><div class="wheelLabels"><span>۵۰ سکه</span><span>۱۰۰ سکه</span><span>۲۰۰ سکه</span><span>۵۰ سکه</span><span>عنوان ویژه</span><span>۱۰۰ سکه</span></div></div></div>
+<div class="wheelInfo"><span class="pill">بدون پرداخت و خرید</span><h3>شانس امروزت رو امتحان کن!</h3><p>جایزه‌ها صرفاً نمایشی‌اند و بعد از اتصال گردونه به سیستم سرور، به حساب بازیکن اضافه می‌شوند.</p><button class="btn" id="spinDaily" type="button">چرخاندن گردونه</button><div class="wheelResult" id="wheelResult" aria-live="polite">برای دریافت جایزه روزانه دکمه را بزن.</div><p class="small" id="wheelStatus">هر بازیکن در هر روز یک بار فرصت چرخاندن دارد.</p></div>
+</div></section>
+
 <section id="account"><div class="sectionHead"><h2>👤 حساب بازیکن</h2><p>پیش‌نمایش امکانات آینده</p></div><div class="info">در نسخه بعدی، بازیکنان می‌توانند با اتصال امن به حساب سرور، موجودی، سفارش‌ها و آیتم‌های خود را مشاهده کنند. فعلاً ورود و ثبت‌نام فعال نیست.</div></section>
 
 <section id="support"><div class="sectionHead"><h2>🛟 پشتیبانی و قوانین</h2><p>راهنمای خرید و ارتباط با مدیریت</p></div><div class="grid">
@@ -73,4 +94,50 @@ footer{border-top:1px solid var(--line);margin-top:30px;padding:25px 0;color:#91
 <div class="info"><strong>قانون انصاف METRO RP:</strong> خرید با پول واقعی نباید برتری رقابتی ناعادلانه ایجاد کند. خودروها و پیشرفت اصلی باید از راه بازی هم قابل دستیابی باشند. این سایت در حال حاضر نمایشی است؛ پرداخت واقعی، ورود بازیکن و تحویل خودکار آیتم‌ها فعال نیست.</div>
 </main>
 <footer><div class="wrap">METRO MARKET · فروشگاه مستقل سرور METRO RP<br>این پروژه وابسته به Mojang یا Microsoft نیست.</div></footer>
+
+<script>
+(function(){
+ const wheel=document.getElementById('dailyWheel');
+ const button=document.getElementById('spinDaily');
+ const result=document.getElementById('wheelResult');
+ const status=document.getElementById('wheelStatus');
+ if(!wheel||!button||!result||!status)return;
+ const rewards=['۵۰ سکه مترو','۱۰۰ سکه مترو','۲۰۰ سکه مترو','۵۰ سکه مترو','عنوان ویژه روز','۱۰۰ سکه مترو'];
+ const key='metroDailyWheelV1';
+ function today(){
+  try{return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Tehran',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());}
+  catch(e){return new Date().toISOString().slice(0,10);}
+ }
+ function restore(){
+  try{
+   const saved=JSON.parse(localStorage.getItem(key)||'null');
+   if(saved&&saved.date===today()){
+    button.disabled=true;button.textContent='امروز استفاده شد';
+    result.textContent='جایزه امروزت: '+saved.reward;
+    status.textContent='فردا دوباره می‌تونی از گردونه استفاده کنی.';
+   }
+  }catch(e){}
+ }
+ button.addEventListener('click',function(){
+  if(button.disabled)return;
+  let saved=null;
+  try{saved=JSON.parse(localStorage.getItem(key)||'null');}catch(e){}
+  if(saved&&saved.date===today()){restore();return;}
+  const index=Math.floor(Math.random()*rewards.length);
+  const reward=rewards[index];
+  button.disabled=true;button.textContent='در حال چرخش...';
+  result.textContent='گردونه در حال چرخشه...';
+  const extra=360*(5+Math.floor(Math.random()*3));
+  const center=30+index*60;
+  wheel.style.transform='rotate('+(extra+360-center)+'deg)';
+  try{localStorage.setItem(key,JSON.stringify({date:today(),reward:reward}));}catch(e){}
+  window.setTimeout(function(){
+   result.textContent='🎉 جایزه امروزت: '+reward;
+   button.textContent='امروز استفاده شد';
+   status.textContent='فردا دوباره برگرد؛ یک شانس رایگان دیگه داری!';
+  },5100);
+ });
+ restore();
+})();
+</script>
 </body></html>
