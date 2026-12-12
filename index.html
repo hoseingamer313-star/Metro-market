@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>METRO MARKET | فروشگاه رسمی METRO RP</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d30;--panel2:#18263d;--line:#263752;--text:#edf4ff;--muted:#a8b7cc;--blue:#58a6ff;--cyan:#45d6cf;--gold:#f3c969}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#1b4770 0,transparent 35%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.8}
+.wrap{max-width:1120px;margin:auto;padding:22px}.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0 24px}.brand{font-weight:900;font-size:23px;letter-spacing:1px}.brand span{color:var(--cyan)}.tag{border:1px solid #31516c;color:#b9dfff;border-radius:99px;padding:5px 12px;font-size:12px}
+.hero{background:linear-gradient(120deg,#153b61,#14243c 60%,#1b344c);border:1px solid #31516c;border-radius:24px;padding:34px;display:grid;grid-template-columns:1.4fr .6fr;gap:20px;align-items:center;overflow:hidden}
+.hero h1{font-size:clamp(28px,5vw,48px);line-height:1.35;margin:8px 0}.hero p{color:#c8d8eb;max-width:650px}.hero-art{font-size:100px;text-align:center;filter:drop-shadow(0 12px 18px #07111f)}
+.btn{display:inline-block;background:var(--cyan);color:#06212b;text-decoration:none;font-weight:bold;padding:10px 18px;border-radius:12px;margin-top:8px;border:0;cursor:pointer}
+.notice{margin:18px 0;padding:12px 16px;border:1px solid #6b5930;background:#332b18;color:#ffe6a4;border-radius:12px;font-size:13px}
+h2{font-size:23px;margin:32px 0 14px}.sub{color:var(--muted);font-size:14px;margin-top:-8px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.card{background:linear-gradient(160deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;min-height:220px}.emoji{font-size:36px}.card h3{margin:6px 0}.card p{color:var(--muted);font-size:13px;flex:1}.price{font-weight:bold;color:var(--gold);font-size:18px}.small{font-size:12px;color:var(--muted)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.tabs button{background:var(--panel);border:1px solid var(--line);color:var(--text);padding:8px 14px;border-radius:10px;cursor:pointer}.tabs button.active{background:#1b4b6a;border-color:var(--blue)}
+footer{margin-top:38px;border-top:1px solid var(--line);padding:22px 0;color:var(--muted);font-size:12px}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr}.hero-art{display:none}}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.wrap{padding:14px}.hero{padding:22px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="nav"><div class="brand">METRO <span>MARKET</span></div><div class="tag">فروشگاه آزمایشی METRO RP</div></div>
+  <section class="hero">
+    <div><div class="tag">YOUR CITY. YOUR LIFESTYLE.</div><h1>به فروشگاه شهر خوش آمدی</h1>
+      <p>کوین‌های تزئینی، خودروهای ویژه و شخصی‌سازی برای تجربه بهتر در METRO RP. پیشرفت اقتصادی و خودروهای کاربردی همچنان از راه بازی‌کردن هم در دسترس‌اند.</p>
+      <a class="btn" href="#products">مشاهده محصولات</a>
+    </div><div class="hero-art">🏙️🚘</div>
+  </section>
+  <div class="notice">⚠️ این نسخه فقط پیش‌نمایش است؛ پرداخت واقعی، تحویل کوین و اتصال به سرور هنوز فعال نیست. هیچ اطلاعات بانکی یا رمز عبوری وارد نکن.</div>
+  <h2 id="products">منتخب‌های فروشگاه</h2><div class="sub">نمونه محصولات و قیمت‌های نمایشی؛ قیمت نهایی بعداً تنظیم می‌شود.</div>
+  <div class="tabs"><button class="active" data-filter="all">همه</button><button data-filter="coin">بسته‌های توکن</button><button data-filter="car">خودرو و ظاهر</button><button data-filter="style">شخصی‌سازی</button></div>
+  <div class="grid" id="grid">
+    <article class="card" data-type="coin"><div class="emoji">🪙</div><h3>بسته Starter</h3><p>۱۰۰ توکن برای خرید آیتم‌های تزئینی.</p><div class="price">۵۰٬۰۰۰ تومان</div><div class="small">نمونه قیمت</div></article>
+    <article class="card" data-type="coin"><div class="emoji">💠</div><h3>بسته Silver</h3><p>۲۳۰ توکن؛ مقدار بیشتر برای خریدهای ظاهری.</p><div class="price">۱۰۰٬۰۰۰ تومان</div><div class="small">نمونه قیمت</div></article>
+    <article class="card" data-type="coin"><div class="emoji">🏆</div><h3>بسته Gold</h3><p>۵۰۰ توکن برای انتخاب‌های بیشتر در فروشگاه.</p><div class="price">۲۰۰٬۰۰۰ تومان</div><div class="small">نمونه قیمت</div></article>
+    <article class="card" data-type="coin"><div class="emoji">👑</div><h3>بسته Platinum</h3><p>۱۱۰۰ توکن؛ بسته بزرگ‌تر با تخفیف حجمی.</p><div class="price">۴۰۰٬۰۰۰ تومان</div><div class="small">نمونه قیمت</div></article>
+    <article class="card" data-type="car"><div class="emoji">🚗</div><h3>بسته ظاهر شهری</h3><p>طرح بدنه و رنگ ویژه برای خودروی شخصی.</p><div class="price">۱۵۰ توکن</div><div class="small">بدون برتری در عملکرد</div></article>
+    <article class="card" data-type="car"><div class="emoji">🏎️</div><h3>طرح اسپرت</h3><p>ظاهر اسپرت و جزئیات ظاهری اختصاصی.</p><div class="price">۲۵۰ توکن</div><div class="small">تزئینی</div></article>
+    <article class="card" data-type="style"><div class="emoji">🔢</div><h3>پلاک سفارشی</h3><p>انتخاب پلاک نمایشی برای خودرو، طبق قوانین شهر.</p><div class="price">۷۵ توکن</div><div class="small">شخصی‌سازی</div></article>
+    <article class="card" data-type="style"><div class="emoji">🏡</div><h3>بسته دکور خانه</h3><p>وسایل و تزئینات داخلی برای خانه بازیکن.</p><div class="price">۱۲۰ توکن</div><div class="small">شخصی‌سازی</div></article>
+  </div>
+  <h2>قوانین خرید منصفانه</h2>
+  <div class="card" style="min-height:auto"><p>• خودروهای کاربردی و راه‌های پیشرفت اقتصادی از طریق بازی هم قابل دسترسی‌اند.</p><p>• محصولات پولی فقط جنبه تزئینی و شخصی‌سازی دارند.</p><p>• قیمت و محتوای هر محصول باید پیش از خرید روشن باشد.</p><p>• این فروشگاه در حال حاضر نمایشی است و هیچ تراکنشی انجام نمی‌دهد.</p></div>
+  <footer>METRO MARKET — فروشگاه مستقل جامعه METRO RP. این وب‌سایت وابسته به Mojang یا Microsoft نیست و تأیید رسمی آن‌ها را ندارد.</footer>
+</div>
+<script>
+document.querySelectorAll('.tabs button').forEach(button=>button.addEventListener('click',()=>{
+ document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));
+ button.classList.add('active');
+ const f=button.dataset.filter;
+ document.querySelectorAll('.card[data-type]').forEach(card=>card.style.display=(f==='all'||card.dataset.type===f)?'flex':'none');
+}));
+</script>
+</body></html>
