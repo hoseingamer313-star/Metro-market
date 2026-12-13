@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#081321">
+<title>METRO ADMIN | پنل مدیریت</title>
+<style>
+:root{color-scheme:dark;--bg:#071321;--panel:#10243a;--panel2:#142d45;--line:#244761;--cyan:#51d8e8;--txt:#edf7ff;--muted:#a9bfd0;--red:#ff7373}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#123b54 0,transparent 35%),var(--bg);color:var(--txt);font:15px/1.8 Tahoma,Arial,sans-serif}.wrap{width:min(1100px,calc(100% - 30px));margin:auto}
+header{border-bottom:1px solid var(--line);background:#081321eF}.top{display:flex;justify-content:space-between;align-items:center;padding:15px 0}.logo{font-size:20px;font-weight:900}.logo b{color:var(--cyan)}a{color:var(--cyan);text-decoration:none}
+main{padding:35px 0 60px}.panel{background:linear-gradient(145deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 18px 55px #0004}.narrow{max-width:520px;margin:25px auto}.eyebrow{color:var(--cyan);font-size:12px;font-weight:bold}.muted{color:var(--muted)}h1{font-size:27px;margin:7px 0}h2{font-size:20px;margin-top:0}
+label{display:block;margin:13px 0 5px;color:#cfe3f0}input{width:100%;padding:13px;border:1px solid #34546b;border-radius:10px;background:#081827;color:white;font:inherit}input:focus{outline:2px solid #51d8e8}
+button{border:0;border-radius:10px;padding:12px 17px;background:linear-gradient(120deg,#1686ad,#0b668d);color:white;font:inherit;font-weight:bold;cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}.wide{width:100%;margin-top:14px}.secondary{background:#19344b;border:1px solid #42657d}.notice{padding:12px;border:1px solid #806b35;background:#342b16;color:#ffe7a0;border-radius:10px;margin:15px 0;font-size:13px}.status{padding:11px;border-radius:10px;background:#0a1a2a;border:1px solid var(--line);margin-top:14px;white-space:pre-wrap}.status.error{border-color:#854747;color:#ffb1b1}.status.ok{border-color:#34765e;color:#b8f4d6}.hidden{display:none!important}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}.stat{background:#0b1c2d;border:1px solid var(--line);padding:15px;border-radius:12px}.stat strong{display:block;font-size:24px;color:var(--cyan)}.request{padding:15px;border:1px solid var(--line);border-radius:12px;margin:10px 0;background:#0b1c2d}.request h3{margin:0}.request p{color:var(--muted);margin:5px 0 12px}.danger{background:#713c42}.small{font-size:12px}.divider{border:0;border-top:1px solid var(--line);margin:20px 0}
+#captchaMount{min-height:65px;margin-top:12px}.foot{margin-top:25px;text-align:center;color:var(--muted);font-size:12px}
+</style>
+</head>
+<body>
+<header><div class="wrap top"><div class="logo">METRO <b>ADMIN</b></div><a href="./index.html">بازگشت به فروشگاه ↩</a></div></header>
+<main class="wrap">
+<section id="login" class="panel narrow">
+<div class="eyebrow">PRIVATE CONTROL CENTER</div><h1>ورود مدیر</h1>
+<p class="muted">این صفحه فقط رابط پنل است. دسترسی واقعی پس از راه‌اندازی سرور احراز هویت فعال می‌شود.</p>
+<div class="notice">امنیت: رمز و کپچا باید در سرور بررسی شوند. مخفی بودن آدرس صفحه به‌تنهایی امنیت ایجاد نمی‌کند. هرگز رمز یا کلید محرمانه را داخل فایل‌های سایت قرار نده.</div>
+<form id="passwordForm">
+<label for="identity">شناسه مدیر</label><input id="identity" name="identity" autocomplete="username" required>
+<label for="password">رمز عبور</label><input id="password" name="password" type="password" autocomplete="current-password" required>
+<div id="captchaMount"></div>
+<button class="wide" type="submit" disabled>ورود با رمز عبور (پس از اتصال سرور فعال می‌شود)</button>
+</form>
+<hr class="divider">
+<button id="passkeyButton" class="wide secondary" type="button" disabled>👆 ورود با اثر انگشت / Passkey (پس از اتصال سرور فعال می‌شود)</button>
+<div id="loginStatus" class="status" role="status">وضعیت: سرور امنیتی هنوز پیکربندی نشده است؛ ورود غیرفعال است.</div>
+<p class="small muted">اثر انگشت توسط گوشی یا رایانه و از طریق Passkeys / WebAuthn تأیید می‌شود؛ این صفحه به خودِ داده اثر انگشت دسترسی ندارد.</p>
+</section>
+
+<section id="dashboard" class="hidden">
+<div class="panel"><div class="eyebrow">ADMIN DASHBOARD</div><div class="row"><div><h1>مدیریت METRO RP</h1><p class="muted">درخواست‌ها و پشتیبانی بازیکنان</p></div><button id="logout" class="secondary">خروج امن</button></div>
+<div class="stats"><div class="stat"><span class="muted">درخواست‌های باز</span><strong id="openCount">—</strong></div><div class="stat"><span class="muted">در انتظار بررسی</span><strong id="pendingCount">—</strong></div><div class="stat"><span class="muted">وضعیت اتصال</span><strong id="connectionState">—</strong></div></div>
+<h2>درخواست‌های بازیکنان</h2><div id="requests"><p class="muted">برای نمایش درخواست‌ها باید API امن راه‌اندازی شود.</p></div>
+<div id="dashStatus" class="status" role="status"></div></div>
+</section>
+<p class="foot">METRO RP • Admin access must be verified server-side</p>
+</main>
+<script>
+/*
+  REQUIRED SERVER CONTRACT (not implemented by GitHub Pages):
+  POST /api/admin/login             -> validates password AND CAPTCHA server-side
+  POST /api/admin/passkey/options   -> returns WebAuthn request options
+  POST /api/admin/passkey/verify   -> verifies assertion and creates secure session
+  GET  /api/admin/session           -> validates HttpOnly session cookie
+  POST /api/admin/logout            -> revokes session
+  GET  /api/admin/requests          -> returns authorized admin requests
+  POST /api/admin/requests/:id      -> validates action (approve/reject) server-side
+
+  Configure Cloudflare Turnstile with a public site key in the page and keep
+  its secret key ONLY in server environment variables. Use HTTPS, secure,
+  HttpOnly, SameSite cookies, CSRF protection, rate limits and server-side roles.
+*/
+const API_BASE = "/api/admin";
+const $ = (id) => document.getElementById(id);
+const setStatus = (id, message, type="") => { const el=$(id); el.textContent=message; el.className="status "+type; };
+const b64urlToBytes = (value) => { const s=value.replace(/-/g,"+").replace(/_/g,"/"); const raw=atob(s+"=".repeat((4-s.length%4)%4)); return Uint8Array.from(raw,c=>c.charCodeAt(0)); };
+const bytesToB64url = (value) => { const bytes=new Uint8Array(value); let s=""; bytes.forEach(b=>s+=String.fromCharCode(b)); return btoa(s).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""); };
+async function api(path, options={}) {
+  const response=await fetch(API_BASE+path,{credentials:"include",...options,headers:{"Content-Type":"application/json",...(options.headers||{})}});
+  const data=await response.json().catch(()=>({message:"پاسخ سرور قابل خواندن نیست."}));
+  if(!response.ok) throw new Error(data.message||"درخواست ناموفق بود.");
+  return data;
+}
+async function showDashboard(){
+  $("login").classList.add("hidden"); $("dashboard").classList.remove("hidden");
+  $("connectionState").textContent="متصل";
+  try {
+    const data=await api("/requests");
+    const items=Array.isArray(data.requests)?data.requests:[];
+    $("openCount").textContent=items.length;
+    $("pendingCount").textContent=items.filter(x=>x.status==="pending").length;
+    $("requests").replaceChildren();
+    if(!items.length){$("requests").textContent="درخواست بازی وجود ندارد.";}
+    items.forEach(item=>{
+      const card=document.createElement("article");card.className="request";
+      const title=document.createElement("h3");title.textContent=item.title||("درخواست "+item.id);
+      const desc=document.createElement("p");desc.textContent=item.message||"بدون توضیحات";
+      const meta=document.createElement("p");meta.textContent="بازیکن: "+(item.player||"نامشخص")+" • وضعیت: "+(item.status||"نامشخص");
+      card.append(title,desc,meta);
+      if(item.status==="pending"){
+        for(const action of ["approve","reject"]){
+          const btn=document.createElement("button");btn.className=action==="reject"?"danger":"";
+          btn.textContent=action==="approve"?"تأیید":"رد";
+          btn.addEventListener("click",async()=>{
+            btn.disabled=true;
+            try{await api("/requests/"+encodeURIComponent(item.id),{method:"POST",body:JSON.stringify({action})});await showDashboard();}
+            catch(e){setStatus("dashStatus",e.message,"error");btn.disabled=false;}
+          });card.append(btn);
+        }
+      }
+      $("requests").append(card);
+    });
+  } catch(e) { setStatus("dashStatus","خطا در دریافت درخواست‌ها: "+e.message,"error"); }
+}
+$("passwordForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  setStatus("loginStatus","ورود تا زمان اتصال CAPTCHA و API سمت سرور غیرفعال است.","error");
+});
+$("passkeyButton").addEventListener("click",async()=>{
+  if(!window.PublicKeyCredential||!navigator.credentials){setStatus("loginStatus","این مرورگر از Passkeys پشتیبانی نمی‌کند.","error");return;}
+  try{
+    const options=await api("/passkey/options",{method:"POST",body:"{}"});
+    const publicKey={...options,challenge:b64urlToBytes(options.challenge),allowCredentials:(options.allowCredentials||[]).map(c=>({...c,id:b64urlToBytes(c.id)}))};
+    const credential=await navigator.credentials.get({publicKey});
+    const result={id:credential.id,rawId:bytesToB64url(credential.rawId),type:credential.type,response:{clientDataJSON:bytesToB64url(credential.response.clientDataJSON),authenticatorData:bytesToB64url(credential.response.authenticatorData),signature:bytesToB64url(credential.response.signature),userHandle:credential.response.userHandle?bytesToB64url(credential.response.userHandle):null}};
+    await api("/passkey/verify",{method:"POST",body:JSON.stringify(result)});
+    await showDashboard();
+  }catch(e){setStatus("loginStatus","ورود Passkey انجام نشد: "+e.message,"error");}
+});
+$("logout").addEventListener("click",async()=>{try{await api("/logout",{method:"POST",body:"{}"});}catch(e){} $("dashboard").classList.add("hidden");$("login").classList.remove("hidden");setStatus("loginStatus","از پنل خارج شدی.");});
+(async()=>{try{await api("/session");await showDashboard();}catch(e){/* No backend/session: remain safely locked. */}})();
+</script>
+</body></html>
